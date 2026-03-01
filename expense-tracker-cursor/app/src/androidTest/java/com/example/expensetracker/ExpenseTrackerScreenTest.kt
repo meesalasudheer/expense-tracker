@@ -1,12 +1,11 @@
 package com.example.expensetracker
 
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.filterToOne
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -122,12 +121,12 @@ class ExpenseTrackerScreenTest {
             .performTextInput("Jordan")
         composeTestRule.onNodeWithText("Add").performClick()
 
-        // The payer DropdownMenu keeps its items in the semantic tree even when
-        // collapsed, so "Jordan" appears twice. filterToOne(isToggleable()) targets
-        // the FilterChip specifically.
+        // The payer DropdownMenu may keep its items in the semantic tree even when
+        // collapsed, so "Jordan" can appear twice. filterToOne(isSelectable()) targets
+        // the FilterChip specifically (FilterChip uses Selected semantics, not ToggleableState).
         composeTestRule
             .onAllNodesWithText("Jordan")
-            .filterToOne(isToggleable())
+            .filterToOne(isSelectable())
             .performScrollTo()
             .assertIsDisplayed()
     }
